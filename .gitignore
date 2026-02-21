@@ -35,6 +35,7 @@ package-lock.json
 *.sql
 
 # DDEV local files
+.ddev/traefik/certs/
 .ddev/.ddev-docker-compose-*
 .ddev/.global_commands
 .ddev/.homeadditions
