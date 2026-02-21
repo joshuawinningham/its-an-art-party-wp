@@ -1,0 +1,22 @@
+{
+  "name": "art-party",
+  "version": "1.0.0",
+  "description": "WordPress starter theme with Tailwind CSS",
+  "author": "Developer",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "WordPress",
+    "Theme",
+    "Tailwind"
+  ],
+  "scripts": {
+    "dev": "npx tailwindcss -i ./src/input.css -o ./assets/css/main.css --watch",
+    "build": "npx tailwindcss -i ./src/input.css -o ./assets/css/main.css --minify",
+    "build:rtl": "rtlcss ./assets/css/main.css ./assets/css/main-rtl.css"
+  },
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.10",
+    "rtlcss": "^4.1.1",
+    "tailwindcss": "^3.4.0"
+  }
+}

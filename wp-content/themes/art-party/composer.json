@@ -1,0 +1,20 @@
+{
+  "name": "developer/art-party",
+  "description": "WordPress starter theme with Tailwind CSS",
+  "type": "wordpress-theme",
+  "license": "GPL-2.0-or-later",
+  "require-dev": {
+    "squizlabs/php_codesniffer": "^3.7",
+    "wp-coding-standards/wpcs": "^3.0",
+    "phpcompatibility/phpcompatibility-wp": "^2.1"
+  },
+  "scripts": {
+    "lint:wpcs": "phpcs --standard=WordPress --extensions=php .",
+    "lint:php": "find . -name '*.php' -not -path './vendor/*' -exec php -l {} \\;"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "color": {
+      "palette": [
+        {
+          "slug": "pink",
+          "color": "#ea5283",
+          "name": "Pink"
+        },
+        {
+          "slug": "pink-dark",
+          "color": "#d63d6e",
+          "name": "Pink Dark"
+        },
+        {
+          "slug": "teal",
+          "color": "#4ecdc4",
+          "name": "Teal"
+        },
+        {
+          "slug": "teal-dark",
+          "color": "#3bb5ad",
+          "name": "Teal Dark"
+        },
+        {
+          "slug": "gold",
+          "color": "#f7b731",
+          "name": "Gold"
+        },
+        {
+          "slug": "gold-dark",
+          "color": "#e5a320",
+          "name": "Gold Dark"
+        },
+        {
+          "slug": "dark",
+          "color": "#333333",
+          "name": "Dark"
+        },
+        {
+          "slug": "cream",
+          "color": "#fffbf0",
+          "name": "Cream"
+        },
+        {
+          "slug": "white",
+          "color": "#ffffff",
+          "name": "White"
+        }
+      ],
+      "custom": false,
+      "defaultPalette": false
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "\"Chewy\", cursive",
+          "slug": "display",
+          "name": "Display"
+        },
+        {
+          "fontFamily": "\"Lato\", sans-serif",
+          "slug": "body",
+          "name": "Body"
+        }
+      ]
+    },
+    "spacing": {
+      "units": ["px", "em", "rem", "%", "vw", "vh"]
+    },
+    "layout": {
+      "contentSize": "800px",
+      "wideSize": "1200px"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+<?php
+/**
+ * Art Lessons — CTA section
+ *
+ * @package Art_Party
+ */
+
+$cta_title    = function_exists( 'get_field' ) ? get_field( 'al_cta_title' ) : '';
+$cta_title    = $cta_title ?: 'Contact Me Today!';
+$cta_subtitle = function_exists( 'get_field' ) ? get_field( 'al_cta_subtitle' ) : '';
+$cta_subtitle = $cta_subtitle ?: 'Ready to nurture your child\'s creativity? Let\'s set up a lesson.';
+$cta_phone    = '980-253-4829';
+$cta_bg       = get_template_directory_uri() . '/assets/images/book-cta-bg.jpg';
+?>
+
+<section class="relative py-24 md:py-32 pb-32 md:pb-40 overflow-hidden z-20 -mb-[50px]">
+	<img src="<?php echo esc_url( $cta_bg ); ?>" alt="" class="absolute inset-0 w-full h-full object-cover">
+	<div class="absolute inset-0 bg-pink/65"></div>
+	<!-- Paint drips from top -->
+	<div class="paint-drip-pink" style="top:-30px; bottom:auto; left:20%; height:65px; width:50px;"></div>
+	<div class="paint-drip-gold" style="top:-30px; bottom:auto; left:50%; height:55px;"></div>
+	<div class="paint-drip-pink" style="top:-30px; bottom:auto; right:25%; height:75px; width:45px;"></div>
+
+	<!-- Blobs -->
+	<div class="blob blob-animate bg-white/10 w-[300px] h-[300px] -top-20 -left-20 blur-xl"></div>
+	<div class="blob blob-animate bg-white/10 w-[250px] h-[250px] -bottom-10 -right-10 blur-xl" style="animation-delay:-3s;"></div>
+
+	<div class="relative z-10 max-w-4xl mx-auto px-4 text-center animate-on-scroll">
+		<h2 class="font-display text-white text-5xl md:text-[72px] uppercase leading-tight" style="text-shadow: 3px 3px 0 rgba(0,0,0,0.2);">
+			<?php echo esc_html( $cta_title ); ?>
+		</h2>
+		<p class="text-white/90 text-lg mt-4"><?php echo esc_html( $cta_subtitle ); ?></p>
+		<p class="text-white/90 text-xl mt-5 font-bold">
+			Call or Text: <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9]/', '', $cta_phone ) ); ?>" class="fun-underline text-white"><?php echo esc_html( $cta_phone ); ?></a>
+		</p>
+		<a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>" class="btn-chunky bg-white text-pink mt-10 inline-block hover:bg-gold hover:text-dark text-xl">
+			<?php esc_html_e( 'Get Started', 'art-party' ); ?>
+		</a>
+	</div>
+
+</section>

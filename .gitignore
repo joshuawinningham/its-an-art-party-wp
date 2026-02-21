@@ -1,0 +1,77 @@
+# WordPress Core (install fresh)
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/license.txt
+/readme.html
+/xmlrpc.php
+
+# Keep wp-config sample but ignore actual config
+wp-config.php
+wp-config-ddev.php
+
+# Uploads (media stays on server)
+/wp-content/uploads/
+
+# Default themes (install fresh)
+/wp-content/themes/twentytwenty*/
+
+# Plugins (manage separately or use Composer)
+/wp-content/plugins/*
+!/wp-content/plugins/.gitkeep
+
+# Node modules
+node_modules/
+
+# Package lock (regenerated on install)
+package-lock.json
+
+# Build artifacts
+*.log
+*.cache
+
+# Database dumps (may contain sensitive data)
+*.sql
+
+# DDEV local files
+.ddev/.ddev-docker-compose-*
+.ddev/.global_commands
+.ddev/.homeadditions
+.ddev/.sso-*
+.ddev/.webimageBuild
+.ddev/.dbimageBuild
+.ddev/db_snapshots/
+.ddev/sequelpro.spf
+.ddev/import-db/
+.ddev/import.yaml
+.ddev/.gitignore
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.local
+
+# Claude AI config (may contain API keys)
+.mcp.json
+
+# Local development context (contains credentials)
+WP-CONTEXT.md
+
+# Playwright MCP
+.playwright-mcp/
+
+# Temp/starter files
+palette_points.txt
+simplify.js
+new-client.sh
+NEW-CLIENT.md
