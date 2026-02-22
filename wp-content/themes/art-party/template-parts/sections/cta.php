@@ -10,8 +10,10 @@ $img_dir = get_template_directory_uri() . '/assets/images';
 $cta_bg      = $img_dir . '/book-cta-bg.jpg';
 $cta_heading = function_exists( 'get_field' ) ? get_field( 'cta_heading' ) : '';
 $cta_heading = $cta_heading ?: 'Ready to Book Your Party?';
-$cta_phone   = function_exists( 'get_field' ) ? get_field( 'cta_phone' ) : '';
-$cta_phone   = $cta_phone ?: '980-253-4829';
+$cta_phone_label = function_exists( 'get_field' ) ? get_field( 'cta_phone_label' ) : '';
+$cta_phone_label = $cta_phone_label ?: 'Call or Text:';
+$cta_phone       = function_exists( 'get_field' ) ? get_field( 'cta_phone' ) : '';
+$cta_phone       = $cta_phone ?: '980-253-4829';
 $cta_btn     = function_exists( 'get_field' ) ? get_field( 'cta_button_text' ) : '';
 $cta_btn     = $cta_btn ?: 'Book Party Online';
 $cta_url     = function_exists( 'get_field' ) ? get_field( 'cta_button_url' ) : '';
@@ -32,7 +34,7 @@ if ( function_exists( 'get_field' ) ) {
 <!-- CTA -->
 <section id="book" class="relative py-24 md:py-32 overflow-hidden">
 	<img src="<?php echo esc_url( $cta_bg ); ?>" alt="" class="absolute inset-0 w-full h-full object-cover">
-	<div class="absolute inset-0 bg-pink/65"></div>
+	<div class="absolute inset-0 bg-pink/80"></div>
 
 	<!-- Paint drips from top -->
 	<div class="paint-drip-gold" style="top:-30px; bottom:auto; left:15%; height:70px; width:50px;"></div>
@@ -53,7 +55,7 @@ if ( function_exists( 'get_field' ) ) {
 			?>
 			<br><?php echo esc_html( implode( ' ', array_slice( $cta_words, $cta_mid ) ) ); ?>
 		</h2>
-		<p class="text-white/90 text-xl mt-5 font-bold">Call or Text: <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9]/', '', $cta_phone ) ); ?>" class="fun-underline text-white"><?php echo esc_html( $cta_phone ); ?></a></p>
+		<p class="text-white/90 text-xl mt-5 font-bold"><?php echo esc_html( $cta_phone_label ); ?> <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9]/', '', $cta_phone ) ); ?>" class="fun-underline text-white"><?php echo esc_html( $cta_phone ); ?></a></p>
 		<a href="<?php echo esc_url( $cta_url ); ?>" class="btn-chunky bg-white text-pink mt-10 inline-block hover:bg-gold hover:text-dark text-xl">
 			<?php echo esc_html( $cta_btn ); ?>
 		</a>

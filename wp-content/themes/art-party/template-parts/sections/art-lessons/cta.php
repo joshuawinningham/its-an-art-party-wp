@@ -9,13 +9,26 @@ $cta_title    = function_exists( 'get_field' ) ? get_field( 'al_cta_title' ) : '
 $cta_title    = $cta_title ?: 'Contact Me Today!';
 $cta_subtitle = function_exists( 'get_field' ) ? get_field( 'al_cta_subtitle' ) : '';
 $cta_subtitle = $cta_subtitle ?: 'Ready to nurture your child\'s creativity? Let\'s set up a lesson.';
-$cta_phone    = '980-253-4829';
+$cta_phone_label = function_exists( 'get_field' ) ? get_field( 'al_cta_phone_label' ) : '';
+$cta_phone_label = $cta_phone_label ?: 'Call or Text:';
+$cta_phone       = function_exists( 'get_field' ) ? get_field( 'al_cta_phone' ) : '';
+$cta_phone       = $cta_phone ?: '980-253-4829';
+$cta_btn      = function_exists( 'get_field' ) ? get_field( 'al_cta_button_text' ) : '';
+$cta_btn      = $cta_btn ?: 'Get Started';
+$cta_url      = function_exists( 'get_field' ) ? get_field( 'al_cta_button_url' ) : '';
+$cta_url      = $cta_url ?: home_url( '/#contact' );
 $cta_bg       = get_template_directory_uri() . '/assets/images/book-cta-bg.jpg';
+if ( function_exists( 'get_field' ) ) {
+	$cta_bg_img = get_field( 'al_cta_background_image' );
+	if ( $cta_bg_img && is_array( $cta_bg_img ) ) {
+		$cta_bg = $cta_bg_img['url'];
+	}
+}
 ?>
 
 <section class="relative py-24 md:py-32 pb-32 md:pb-40 overflow-hidden z-20 -mb-[50px]">
 	<img src="<?php echo esc_url( $cta_bg ); ?>" alt="" class="absolute inset-0 w-full h-full object-cover">
-	<div class="absolute inset-0 bg-pink/65"></div>
+	<div class="absolute inset-0 bg-pink/80"></div>
 	<!-- Paint drips from top -->
 	<div class="paint-drip-pink" style="top:-30px; bottom:auto; left:20%; height:65px; width:50px;"></div>
 	<div class="paint-drip-gold" style="top:-30px; bottom:auto; left:50%; height:55px;"></div>
@@ -31,10 +44,10 @@ $cta_bg       = get_template_directory_uri() . '/assets/images/book-cta-bg.jpg';
 		</h2>
 		<p class="text-white/90 text-lg mt-4"><?php echo esc_html( $cta_subtitle ); ?></p>
 		<p class="text-white/90 text-xl mt-5 font-bold">
-			Call or Text: <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9]/', '', $cta_phone ) ); ?>" class="fun-underline text-white"><?php echo esc_html( $cta_phone ); ?></a>
+			<?php echo esc_html( $cta_phone_label ); ?> <a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9]/', '', $cta_phone ) ); ?>" class="fun-underline text-white"><?php echo esc_html( $cta_phone ); ?></a>
 		</p>
-		<a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>" class="btn-chunky bg-white text-pink mt-10 inline-block hover:bg-gold hover:text-dark text-xl">
-			<?php esc_html_e( 'Get Started', 'art-party' ); ?>
+		<a href="<?php echo esc_url( $cta_url ); ?>" class="btn-chunky bg-white text-pink mt-10 inline-block hover:bg-gold hover:text-dark text-xl">
+			<?php echo esc_html( $cta_btn ); ?>
 		</a>
 	</div>
 
