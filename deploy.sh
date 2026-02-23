@@ -13,11 +13,12 @@
 set -euo pipefail
 
 # ── Configuration (update these for each project) ─────────────
-REMOTE_HOST="YOUR_SERVER_IP"
-REMOTE_USER="YOUR_SSH_USER"
+REMOTE_HOST="144.202.75.251"
+REMOTE_USER="itsanartparty"
+SSH_KEY="$HOME/.ssh/id_rsa_cloudways"
 APP_PATH="public_html"
 LOCAL_URL="https://its-an-art-party.ddev.site"
-PROD_URL="https://YOUR-PRODUCTION-URL"
+PROD_URL="https://wordpress-961579-6230581.cloudwaysapps.com"
 
 # ── Validate configuration ────────────────────────────────────
 if [[ "$REMOTE_HOST" == "YOUR_SERVER_IP" ]]; then
@@ -50,27 +51,15 @@ error()   { echo -e "${RED}✗${NC} $1"; exit 1; }
 header()  { echo -e "\n${BOLD}── $1 ──${NC}"; }
 
 ssh_cmd() {
-    if [ -n "${SSHPASS:-}" ]; then
-        sshpass -e ssh -o StrictHostKeyChecking=accept-new "${REMOTE_USER}@${REMOTE_HOST}" "$1"
-    else
-        ssh -o StrictHostKeyChecking=accept-new "${REMOTE_USER}@${REMOTE_HOST}" "$1"
-    fi
+    ssh -i "$SSH_KEY" -o StrictHostKeyChecking=accept-new "${REMOTE_USER}@${REMOTE_HOST}" "$1"
 }
 
 scp_cmd() {
-    if [ -n "${SSHPASS:-}" ]; then
-        sshpass -e scp -o StrictHostKeyChecking=accept-new "$1" "${REMOTE_USER}@${REMOTE_HOST}:$2"
-    else
-        scp -o StrictHostKeyChecking=accept-new "$1" "${REMOTE_USER}@${REMOTE_HOST}:$2"
-    fi
+    scp -i "$SSH_KEY" -o StrictHostKeyChecking=accept-new "$1" "${REMOTE_USER}@${REMOTE_HOST}:$2"
 }
 
 rsync_cmd() {
-    if [ -n "${SSHPASS:-}" ]; then
-        sshpass -e rsync -avz --progress -e "ssh -o StrictHostKeyChecking=accept-new" "$1" "${REMOTE_USER}@${REMOTE_HOST}:$2"
-    else
-        rsync -avz --progress -e "ssh -o StrictHostKeyChecking=accept-new" "$1" "${REMOTE_USER}@${REMOTE_HOST}:$2"
-    fi
+    rsync -avz --progress -e "ssh -i $SSH_KEY -o StrictHostKeyChecking=accept-new" "$1" "${REMOTE_USER}@${REMOTE_HOST}:$2"
 }
 
 # ── Parse flags ────────────────────────────────────────────────
@@ -120,23 +109,10 @@ read -rp "Continue? [y/N] " confirm
 # ── SSH authentication ─────────────────────────────────────────
 header "SSH Authentication"
 
-# Test if key-based auth works
-if ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new "${REMOTE_USER}@${REMOTE_HOST}" "echo ok" &>/dev/null; then
+if ssh -i "$SSH_KEY" -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new "${REMOTE_USER}@${REMOTE_HOST}" "echo ok" &>/dev/null; then
     success "SSH key authentication working"
 else
-    warn "No SSH key found — falling back to password"
-    if ! command -v sshpass &>/dev/null; then
-        error "sshpass is required for password auth. Install with: brew install sshpass\n\n  Or set up SSH key auth:\n    ssh-copy-id ${REMOTE_USER}@${REMOTE_HOST}"
-    fi
-    read -rsp "Enter SSH password for ${REMOTE_USER}@${REMOTE_HOST}: " SSHPASS
-    echo ""
-    export SSHPASS
-
-    # Verify password works
-    if ! sshpass -e ssh -o StrictHostKeyChecking=accept-new "${REMOTE_USER}@${REMOTE_HOST}" "echo ok" &>/dev/null; then
-        error "SSH authentication failed. Check your password."
-    fi
-    success "Password authentication working"
+    error "SSH key authentication failed.\n\n  Ensure your public key is added in Cloudways:\n    Application → Access Details → SSH/SFTP Details → View SSH Keys\n\n  Key file: ${SSH_KEY}"
 fi
 
 # ── Deploy code ────────────────────────────────────────────────
