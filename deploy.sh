@@ -18,7 +18,7 @@ REMOTE_USER="itsanartparty"
 SSH_KEY="$HOME/.ssh/id_rsa_cloudways"
 APP_PATH="public_html"
 LOCAL_URL="https://its-an-art-party.ddev.site"
-PROD_URL="https://wordpress-961579-6230581.cloudwaysapps.com"
+PROD_URL="https://itsanartparty.com"
 
 # ── Validate configuration ────────────────────────────────────
 if [[ "$REMOTE_HOST" == "YOUR_SERVER_IP" ]]; then
