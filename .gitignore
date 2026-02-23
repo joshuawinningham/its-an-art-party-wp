@@ -14,6 +14,13 @@ wp-config-ddev.php
 # Uploads (media stays on server)
 /wp-content/uploads/
 
+# Cache and generated files
+/wp-content/advanced-cache.php
+/wp-content/breeze-config/
+/wp-content/cache/
+/wp-content/index.php
+/wp-content/themes/index.php
+
 # Default themes (install fresh)
 /wp-content/themes/twentytwenty*/
 
