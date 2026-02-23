@@ -48,7 +48,7 @@ if ( function_exists( 'get_field' ) ) {
 					Painting<br>Parties for Kids
 				</h2>
 
-				<div class="mt-8 animate-on-scroll delay-200">
+				<div class="mt-8 space-y-5 text-body text-xl leading-relaxed animate-on-scroll delay-200">
 					<?php echo wp_kses_post( $about_text ); ?>
 				</div>
 
