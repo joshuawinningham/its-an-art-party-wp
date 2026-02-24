@@ -13,14 +13,7 @@
 
 	<!-- Footer -->
 	<footer id="colophon" class="relative overflow-hidden">
-		<!-- Diagonal top -->
-		<div class="absolute top-0 left-0 w-full" style="line-height:0; z-index:10;">
-			<svg viewBox="0 0 1440 50" preserveAspectRatio="none" class="w-full h-[30px] md:h-[50px]">
-				<path d="M0,0 L1440,0 L1440,50 L0,20 Z" fill="#fffbf0"/>
-			</svg>
-		</div>
-
-		<div class="bg-dark pt-20 pb-8 relative">
+		<div class="bg-dark pt-16 pb-8 relative">
 			<div class="blob blob-animate bg-teal/5 w-[300px] h-[300px] top-10 -right-20"></div>
 
 			<div class="max-w-6xl mx-auto px-4 relative z-10">

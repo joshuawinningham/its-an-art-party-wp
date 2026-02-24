@@ -703,14 +703,21 @@ add_action(
 		$contact_page = get_page_by_path( 'contact' );
 		$contact_id   = $contact_page ? (string) $contact_page->ID : '0';
 
-		// ──────────────────────────────────────
-		// About Page
-		// ──────────────────────────────────────
+		$blog_page_id = get_option( 'page_for_posts' );
+		$blog_id      = $blog_page_id ? (string) $blog_page_id : '0';
+
+		// ══════════════════════════════════════
+		// ABOUT PAGE
+		// ══════════════════════════════════════
+
+		$about_location = array( array( array( 'param' => 'page', 'operator' => '==', 'value' => $about_id ) ) );
+
+		// ── About: Hero ──
 		acf_add_local_field_group(
 			array(
-				'key'      => 'group_about_page',
-				'title'    => 'About Page',
-				'fields'   => array(
+				'key'        => 'group_about_hero',
+				'title'      => 'Hero Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_about_hero_quote',
 						'label'         => 'Hero Quote',
@@ -718,6 +725,18 @@ add_action(
 						'type'          => 'text',
 						'default_value' => 'Creating art, creating memories, creating smiles.',
 					),
+				),
+				'location'   => $about_location,
+				'menu_order' => 20,
+			)
+		);
+
+		// ── About: Bio ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_about_bio',
+				'title'      => 'Bio Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_about_intro_text',
 						'label'         => 'Intro Text',
@@ -757,16 +776,28 @@ add_action(
 						'toolbar'      => 'full',
 						'media_upload' => 1,
 					),
+				),
+				'location'   => $about_location,
+				'menu_order' => 21,
+			)
+		);
+
+		// ── About: Why Choose Us ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_about_why_choose',
+				'title'      => 'Why Choose Us Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_about_why_title',
-						'label'         => 'Why Choose Us Title',
+						'label'         => 'Title',
 						'name'          => 'about_why_title',
 						'type'          => 'text',
 						'default_value' => 'Why Choose It\'s an Art Party?',
 					),
 					array(
 						'key'   => 'field_about_why_description',
-						'label' => 'Why Choose Us Description',
+						'label' => 'Description',
 						'name'  => 'about_why_description',
 						'type'  => 'textarea',
 						'rows'  => 2,
@@ -800,63 +831,28 @@ add_action(
 						'max'           => 6,
 						'instructions'  => 'Add up to 6 images for the gallery grid below the features list.',
 					),
-					array(
-						'key'           => 'field_about_cta_heading',
-						'label'         => 'CTA Heading',
-						'name'          => 'cta_heading',
-						'type'          => 'text',
-						'default_value' => 'Ready to Book Your Party?',
-					),
-					array(
-						'key'           => 'field_about_cta_phone_label',
-						'label'         => 'CTA Phone Label',
-						'name'          => 'cta_phone_label',
-						'type'          => 'text',
-						'default_value' => 'Call or Text:',
-						'wrapper'       => array( 'width' => '33' ),
-					),
-					array(
-						'key'           => 'field_about_cta_phone',
-						'label'         => 'CTA Phone',
-						'name'          => 'cta_phone',
-						'type'          => 'text',
-						'default_value' => '980-253-4829',
-						'wrapper'       => array( 'width' => '33' ),
-					),
-					array(
-						'key'           => 'field_about_cta_button_text',
-						'label'         => 'CTA Button Text',
-						'name'          => 'cta_button_text',
-						'type'          => 'text',
-						'default_value' => 'Book Party Online',
-						'wrapper'       => array( 'width' => '33' ),
-					),
-					array(
-						'key'           => 'field_about_cta_button_url',
-						'label'         => 'CTA Button URL',
-						'name'          => 'cta_button_url',
-						'type'          => 'url',
-						'default_value' => '#contact',
-						'wrapper'       => array( 'width' => '33' ),
-					),
-					array(
-						'key'           => 'field_about_cta_bg_image',
-						'label'         => 'CTA Background Image',
-						'name'          => 'cta_background_image',
-						'type'          => 'image',
-						'return_format' => 'array',
-						'preview_size'  => 'medium',
-					),
+				),
+				'location'   => $about_location,
+				'menu_order' => 22,
+			)
+		);
+
+		// ── About: Policies ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_about_policies',
+				'title'      => 'Policies Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_about_policies_title',
-						'label'         => 'Policies Title',
+						'label'         => 'Title',
 						'name'          => 'policies_section_policies_title',
 						'type'          => 'text',
 						'default_value' => 'Other Policies',
 					),
 					array(
 						'key'   => 'field_about_policies_subtitle',
-						'label' => 'Policies Subtitle',
+						'label' => 'Subtitle',
 						'name'  => 'policies_section_policies_subtitle',
 						'type'  => 'textarea',
 						'rows'  => 2,
@@ -879,11 +875,11 @@ add_action(
 								'wrapper' => array( 'width' => '40' ),
 							),
 							array(
-								'key'   => 'field_ap_description',
-								'label' => 'Description',
-								'name'  => 'description',
-								'type'  => 'textarea',
-								'rows'  => 2,
+								'key'     => 'field_ap_description',
+								'label'   => 'Description',
+								'name'    => 'description',
+								'type'    => 'textarea',
+								'rows'    => 2,
 								'wrapper' => array( 'width' => '40' ),
 							),
 							array(
@@ -904,27 +900,82 @@ add_action(
 						),
 					),
 				),
-				'location' => array(
-					array(
-						array(
-							'param'    => 'page',
-							'operator' => '==',
-							'value'    => $about_id,
-						),
-					),
-				),
-				'menu_order' => 20,
+				'location'   => $about_location,
+				'menu_order' => 23,
 			)
 		);
 
-		// ──────────────────────────────────────
-		// Kids Birthday Parties Page
-		// ──────────────────────────────────────
+		// ── About: CTA ──
 		acf_add_local_field_group(
 			array(
-				'key'      => 'group_kids_birthdays',
-				'title'    => 'Kids Birthday Parties',
-				'fields'   => array(
+				'key'        => 'group_about_cta',
+				'title'      => 'CTA Section',
+				'fields'     => array(
+					array(
+						'key'           => 'field_about_cta_heading',
+						'label'         => 'Heading',
+						'name'          => 'cta_heading',
+						'type'          => 'text',
+						'default_value' => 'Ready to Book Your Party?',
+					),
+					array(
+						'key'           => 'field_about_cta_phone_label',
+						'label'         => 'Phone Label',
+						'name'          => 'cta_phone_label',
+						'type'          => 'text',
+						'default_value' => 'Call or Text:',
+						'wrapper'       => array( 'width' => '33' ),
+					),
+					array(
+						'key'           => 'field_about_cta_phone',
+						'label'         => 'Phone Number',
+						'name'          => 'cta_phone',
+						'type'          => 'text',
+						'default_value' => '980-253-4829',
+						'wrapper'       => array( 'width' => '33' ),
+					),
+					array(
+						'key'           => 'field_about_cta_button_text',
+						'label'         => 'Button Text',
+						'name'          => 'cta_button_text',
+						'type'          => 'text',
+						'default_value' => 'Book Party Online',
+						'wrapper'       => array( 'width' => '33' ),
+					),
+					array(
+						'key'           => 'field_about_cta_button_url',
+						'label'         => 'Button URL',
+						'name'          => 'cta_button_url',
+						'type'          => 'url',
+						'default_value' => '#contact',
+						'wrapper'       => array( 'width' => '33' ),
+					),
+					array(
+						'key'           => 'field_about_cta_bg_image',
+						'label'         => 'Background Image',
+						'name'          => 'cta_background_image',
+						'type'          => 'image',
+						'return_format' => 'array',
+						'preview_size'  => 'medium',
+					),
+				),
+				'location'   => $about_location,
+				'menu_order' => 24,
+			)
+		);
+
+		// ══════════════════════════════════════
+		// KIDS BIRTHDAY PARTIES PAGE
+		// ══════════════════════════════════════
+
+		$kb_location = array( array( array( 'param' => 'page', 'operator' => '==', 'value' => $kb_id ) ) );
+
+		// ── Kids Birthdays: Hero ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_kb_hero',
+				'title'      => 'Hero Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_kb_hero_quote',
 						'label'         => 'Hero Quote',
@@ -932,6 +983,18 @@ add_action(
 						'type'          => 'text',
 						'default_value' => 'Every child is an artist.',
 					),
+				),
+				'location'   => $kb_location,
+				'menu_order' => 25,
+			)
+		);
+
+		// ── Kids Birthdays: Main Content ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_kb_main',
+				'title'      => 'Main Content Section',
+				'fields'     => array(
 					array(
 						'key'          => 'field_kb_description',
 						'label'        => 'Description',
@@ -964,6 +1027,18 @@ add_action(
 							),
 						),
 					),
+				),
+				'location'   => $kb_location,
+				'menu_order' => 26,
+			)
+		);
+
+		// ── Kids Birthdays: Detail Cards ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_kb_detail_cards',
+				'title'      => 'Detail Cards Section',
+				'fields'     => array(
 					array(
 						'key'          => 'field_kb_detail_cards',
 						'label'        => 'Detail Cards',
@@ -1003,39 +1078,63 @@ add_action(
 							),
 						),
 					),
+				),
+				'location'   => $kb_location,
+				'menu_order' => 27,
+			)
+		);
+
+		// ── Kids Birthdays: What to Expect ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_kb_expect',
+				'title'      => 'What to Expect Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_kb_expect_title',
-						'label'         => 'What to Expect Title',
+						'label'         => 'Title',
 						'name'          => 'kb_expect_title',
 						'type'          => 'text',
 						'default_value' => 'What to Expect',
 					),
 					array(
 						'key'          => 'field_kb_expect_content',
-						'label'        => 'What to Expect Content',
+						'label'        => 'Content',
 						'name'         => 'kb_expect_content',
 						'type'         => 'wysiwyg',
 						'toolbar'      => 'full',
 						'media_upload' => 0,
 					),
+				),
+				'location'   => $kb_location,
+				'menu_order' => 28,
+			)
+		);
+
+		// ── Kids Birthdays: CTA ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_kb_cta',
+				'title'      => 'CTA Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_kb_cta_title',
-						'label'         => 'CTA Title',
+						'label'         => 'Heading',
 						'name'          => 'kb_cta_title',
 						'type'          => 'text',
 						'default_value' => 'Plan Your Party Today!',
 						'wrapper'       => array( 'width' => '50' ),
 					),
 					array(
-						'key'   => 'field_kb_cta_subtitle',
-						'label' => 'CTA Subtitle',
-						'name'  => 'kb_cta_subtitle',
-						'type'  => 'text',
+						'key'     => 'field_kb_cta_subtitle',
+						'label'   => 'Subtitle',
+						'name'    => 'kb_cta_subtitle',
+						'type'    => 'text',
 						'wrapper' => array( 'width' => '50' ),
 					),
 					array(
 						'key'           => 'field_kb_cta_phone_label',
-						'label'         => 'CTA Phone Label',
+						'label'         => 'Phone Label',
 						'name'          => 'kb_cta_phone_label',
 						'type'          => 'text',
 						'default_value' => 'Call or Text:',
@@ -1043,7 +1142,7 @@ add_action(
 					),
 					array(
 						'key'           => 'field_kb_cta_phone',
-						'label'         => 'CTA Phone',
+						'label'         => 'Phone Number',
 						'name'          => 'kb_cta_phone',
 						'type'          => 'text',
 						'default_value' => '980-253-4829',
@@ -1051,56 +1150,45 @@ add_action(
 					),
 					array(
 						'key'           => 'field_kb_cta_button_text',
-						'label'         => 'CTA Button Text',
+						'label'         => 'Button Text',
 						'name'          => 'kb_cta_button_text',
 						'type'          => 'text',
 						'default_value' => 'Book Now',
 						'wrapper'       => array( 'width' => '33' ),
 					),
 					array(
-						'key'           => 'field_kb_cta_button_url',
-						'label'         => 'CTA Button URL',
-						'name'          => 'kb_cta_button_url',
-						'type'          => 'url',
-						'wrapper'       => array( 'width' => '33' ),
+						'key'     => 'field_kb_cta_button_url',
+						'label'   => 'Button URL',
+						'name'    => 'kb_cta_button_url',
+						'type'    => 'url',
+						'wrapper' => array( 'width' => '33' ),
 					),
 					array(
 						'key'           => 'field_kb_cta_background_image',
-						'label'         => 'CTA Background Image',
+						'label'         => 'Background Image',
 						'name'          => 'kb_cta_background_image',
 						'type'          => 'image',
 						'return_format' => 'array',
 						'preview_size'  => 'medium',
 					),
 				),
-				'location' => array(
-					array(
-						array(
-							'param'    => 'page',
-							'operator' => '==',
-							'value'    => $kb_id,
-						),
-					),
-					array(
-						array(
-							'param'    => 'page',
-							'operator' => '==',
-							'value'    => $kb_id,
-						),
-					),
-				),
-				'menu_order' => 21,
+				'location'   => $kb_location,
+				'menu_order' => 29,
 			)
 		);
 
-		// ──────────────────────────────────────
-		// Art Lessons Page
-		// ──────────────────────────────────────
+		// ══════════════════════════════════════
+		// ART LESSONS PAGE
+		// ══════════════════════════════════════
+
+		$al_location = array( array( array( 'param' => 'page', 'operator' => '==', 'value' => $al_id ) ) );
+
+		// ── Art Lessons: Hero ──
 		acf_add_local_field_group(
 			array(
-				'key'      => 'group_art_lessons_page',
-				'title'    => 'Art Lessons Page',
-				'fields'   => array(
+				'key'        => 'group_al_hero',
+				'title'      => 'Hero Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_al_hero_quote',
 						'label'         => 'Hero Quote',
@@ -1108,6 +1196,18 @@ add_action(
 						'type'          => 'text',
 						'default_value' => 'Art is not what you see, but what you make others see.',
 					),
+				),
+				'location'   => $al_location,
+				'menu_order' => 30,
+			)
+		);
+
+		// ── Art Lessons: Main Content ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_al_main',
+				'title'      => 'Main Content Section',
+				'fields'     => array(
 					array(
 						'key'          => 'field_al_description',
 						'label'        => 'Description',
@@ -1140,6 +1240,18 @@ add_action(
 							),
 						),
 					),
+				),
+				'location'   => $al_location,
+				'menu_order' => 31,
+			)
+		);
+
+		// ── Art Lessons: Detail Cards ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_al_detail_cards',
+				'title'      => 'Detail Cards Section',
+				'fields'     => array(
 					array(
 						'key'          => 'field_al_detail_cards',
 						'label'        => 'Detail Cards',
@@ -1179,39 +1291,63 @@ add_action(
 							),
 						),
 					),
+				),
+				'location'   => $al_location,
+				'menu_order' => 32,
+			)
+		);
+
+		// ── Art Lessons: Ideas ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_al_ideas',
+				'title'      => 'Ideas Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_al_ideas_title',
-						'label'         => 'Ideas Section Title',
+						'label'         => 'Title',
 						'name'          => 'al_ideas_title',
 						'type'          => 'text',
 						'default_value' => 'Ideas to Get You Started',
 					),
 					array(
 						'key'          => 'field_al_ideas_content',
-						'label'        => 'Ideas Content',
+						'label'        => 'Content',
 						'name'         => 'al_ideas_content',
 						'type'         => 'wysiwyg',
 						'toolbar'      => 'full',
 						'media_upload' => 0,
 					),
+				),
+				'location'   => $al_location,
+				'menu_order' => 33,
+			)
+		);
+
+		// ── Art Lessons: CTA ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_al_cta',
+				'title'      => 'CTA Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_al_cta_title',
-						'label'         => 'CTA Title',
+						'label'         => 'Heading',
 						'name'          => 'al_cta_title',
 						'type'          => 'text',
 						'default_value' => 'Contact Me Today!',
 						'wrapper'       => array( 'width' => '50' ),
 					),
 					array(
-						'key'   => 'field_al_cta_subtitle',
-						'label' => 'CTA Subtitle',
-						'name'  => 'al_cta_subtitle',
-						'type'  => 'text',
+						'key'     => 'field_al_cta_subtitle',
+						'label'   => 'Subtitle',
+						'name'    => 'al_cta_subtitle',
+						'type'    => 'text',
 						'wrapper' => array( 'width' => '50' ),
 					),
 					array(
 						'key'           => 'field_al_cta_phone_label',
-						'label'         => 'CTA Phone Label',
+						'label'         => 'Phone Label',
 						'name'          => 'al_cta_phone_label',
 						'type'          => 'text',
 						'default_value' => 'Call or Text:',
@@ -1219,7 +1355,7 @@ add_action(
 					),
 					array(
 						'key'           => 'field_al_cta_phone',
-						'label'         => 'CTA Phone',
+						'label'         => 'Phone Number',
 						'name'          => 'al_cta_phone',
 						'type'          => 'text',
 						'default_value' => '980-253-4829',
@@ -1227,96 +1363,830 @@ add_action(
 					),
 					array(
 						'key'           => 'field_al_cta_button_text',
-						'label'         => 'CTA Button Text',
+						'label'         => 'Button Text',
 						'name'          => 'al_cta_button_text',
 						'type'          => 'text',
 						'default_value' => 'Get Started',
 						'wrapper'       => array( 'width' => '33' ),
 					),
 					array(
-						'key'           => 'field_al_cta_button_url',
-						'label'         => 'CTA Button URL',
-						'name'          => 'al_cta_button_url',
-						'type'          => 'url',
-						'wrapper'       => array( 'width' => '33' ),
+						'key'     => 'field_al_cta_button_url',
+						'label'   => 'Button URL',
+						'name'    => 'al_cta_button_url',
+						'type'    => 'url',
+						'wrapper' => array( 'width' => '33' ),
 					),
 					array(
 						'key'           => 'field_al_cta_background_image',
-						'label'         => 'CTA Background Image',
+						'label'         => 'Background Image',
 						'name'          => 'al_cta_background_image',
 						'type'          => 'image',
 						'return_format' => 'array',
 						'preview_size'  => 'medium',
 					),
 				),
-				'location' => array(
-					array(
-						array(
-							'param'    => 'page',
-							'operator' => '==',
-							'value'    => $al_id,
-						),
-					),
-					array(
-						array(
-							'param'    => 'page',
-							'operator' => '==',
-							'value'    => $al_id,
-						),
-					),
-				),
-				'menu_order' => 22,
+				'location'   => $al_location,
+				'menu_order' => 34,
 			)
 		);
 
-		// ──────────────────────────────────────
-		// Contact Page
-		// ──────────────────────────────────────
+		// ══════════════════════════════════════
+		// CONTACT PAGE
+		// ══════════════════════════════════════
+
+		$contact_location = array( array( array( 'param' => 'page', 'operator' => '==', 'value' => $contact_id ) ) );
+
+		// ── Contact: Form Section ──
 		acf_add_local_field_group(
 			array(
-				'key'      => 'group_contact_page',
-				'title'    => 'Contact Page',
-				'fields'   => array(
+				'key'        => 'group_contact_form',
+				'title'      => 'Form Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_contact_page_form_title',
-						'label'         => 'Form Section Title',
+						'label'         => 'Title',
 						'name'          => 'contact_page_form_title',
 						'type'          => 'text',
 						'default_value' => 'Plan Your Paint Party Today',
 					),
 					array(
 						'key'   => 'field_contact_page_form_subtitle',
-						'label' => 'Form Section Subtitle',
+						'label' => 'Subtitle',
 						'name'  => 'contact_page_form_subtitle',
 						'type'  => 'textarea',
 						'rows'  => 2,
 					),
+				),
+				'location'   => $contact_location,
+				'menu_order' => 35,
+			)
+		);
+
+		// ── Contact: Hear From You ──
+		acf_add_local_field_group(
+			array(
+				'key'        => 'group_contact_hear',
+				'title'      => 'Hear From You Section',
+				'fields'     => array(
 					array(
 						'key'           => 'field_contact_page_hear_title',
-						'label'         => 'Hear From You Title',
+						'label'         => 'Title',
 						'name'          => 'contact_page_hear_title',
 						'type'          => 'text',
 						'default_value' => 'I\'d Love to Hear From You',
 					),
 					array(
 						'key'          => 'field_contact_page_hear_text',
-						'label'        => 'Hear From You Text',
+						'label'        => 'Text',
 						'name'         => 'contact_page_hear_text',
 						'type'         => 'wysiwyg',
 						'toolbar'      => 'basic',
 						'media_upload' => 0,
 					),
 				),
+				'location'   => $contact_location,
+				'menu_order' => 36,
+			)
+		);
+
+		// ══════════════════════════════════════
+		// PAGE BUILDER (Flexible Content)
+		// ══════════════════════════════════════
+		// Shows on all pages EXCEPT dedicated template pages.
+
+		acf_add_local_field_group(
+			array(
+				'key'      => 'group_page_builder',
+				'title'    => 'Page Sections',
+				'fields'   => array(
+					array(
+						'key'          => 'field_pb_sections',
+						'label'        => 'Sections',
+						'name'         => 'page_sections',
+						'type'         => 'flexible_content',
+						'button_label' => 'Add Section',
+						'layouts'      => array(
+
+							// ── Rich Text ──
+							'rich_text' => array(
+								'key'        => 'layout_rich_text',
+								'name'       => 'rich_text',
+								'label'      => 'Rich Text',
+								'display'    => 'block',
+								'sub_fields' => array(
+									array(
+										'key'          => 'field_pb_rt_content',
+										'label'        => 'Content',
+										'name'         => 'content',
+										'type'         => 'wysiwyg',
+										'toolbar'      => 'full',
+										'media_upload' => 1,
+									),
+									array(
+										'key'           => 'field_pb_rt_bg_color',
+										'label'         => 'Background Color',
+										'name'          => 'background_color',
+										'type'          => 'select',
+										'choices'       => array(
+											'cream' => 'Cream',
+											'white' => 'White',
+											'light' => 'Light Gray',
+											'teal'  => 'Teal',
+											'pink'  => 'Pink',
+											'dark'  => 'Dark',
+										),
+										'default_value' => 'cream',
+										'wrapper'       => array( 'width' => '30' ),
+									),
+								),
+							),
+
+							// ── Text with Image ──
+							'text_with_image' => array(
+								'key'        => 'layout_text_with_image',
+								'name'       => 'text_with_image',
+								'label'      => 'Text with Image',
+								'display'    => 'block',
+								'sub_fields' => array(
+									array(
+										'key'   => 'field_pb_ti_heading',
+										'label' => 'Heading',
+										'name'  => 'heading',
+										'type'  => 'text',
+									),
+									array(
+										'key'          => 'field_pb_ti_content',
+										'label'        => 'Content',
+										'name'         => 'content',
+										'type'         => 'wysiwyg',
+										'toolbar'      => 'full',
+										'media_upload' => 0,
+									),
+									array(
+										'key'           => 'field_pb_ti_image',
+										'label'         => 'Image',
+										'name'          => 'image',
+										'type'          => 'image',
+										'return_format' => 'array',
+										'preview_size'  => 'medium',
+									),
+									array(
+										'key'           => 'field_pb_ti_image_position',
+										'label'         => 'Image Position',
+										'name'          => 'image_position',
+										'type'          => 'select',
+										'choices'       => array(
+											'right' => 'Right',
+											'left'  => 'Left',
+										),
+										'default_value' => 'right',
+										'wrapper'       => array( 'width' => '30' ),
+									),
+									array(
+										'key'           => 'field_pb_ti_bg_color',
+										'label'         => 'Background Color',
+										'name'          => 'background_color',
+										'type'          => 'select',
+										'choices'       => array(
+											'cream' => 'Cream',
+											'white' => 'White',
+											'light' => 'Light Gray',
+											'teal'  => 'Teal',
+											'pink'  => 'Pink',
+											'dark'  => 'Dark',
+										),
+										'default_value' => 'cream',
+										'wrapper'       => array( 'width' => '30' ),
+									),
+									array(
+										'key'     => 'field_pb_ti_button_text',
+										'label'   => 'Button Text',
+										'name'    => 'button_text',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '35' ),
+									),
+									array(
+										'key'     => 'field_pb_ti_button_url',
+										'label'   => 'Button URL',
+										'name'    => 'button_url',
+										'type'    => 'url',
+										'wrapper' => array( 'width' => '35' ),
+									),
+								),
+							),
+
+							// ── Feature Cards ──
+							'feature_cards' => array(
+								'key'        => 'layout_feature_cards',
+								'name'       => 'feature_cards',
+								'label'      => 'Feature Cards',
+								'display'    => 'block',
+								'sub_fields' => array(
+									array(
+										'key'     => 'field_pb_fc_heading',
+										'label'   => 'Heading',
+										'name'    => 'heading',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'     => 'field_pb_fc_subtext',
+										'label'   => 'Subtext',
+										'name'    => 'subtext',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'          => 'field_pb_fc_cards',
+										'label'        => 'Cards',
+										'name'         => 'cards',
+										'type'         => 'repeater',
+										'layout'       => 'block',
+										'min'          => 1,
+										'max'          => 3,
+										'button_label' => 'Add Card',
+										'sub_fields'   => array(
+											array(
+												'key'           => 'field_pb_fcc_image',
+												'label'         => 'Image',
+												'name'          => 'image',
+												'type'          => 'image',
+												'return_format' => 'array',
+												'preview_size'  => 'medium',
+											),
+											array(
+												'key'     => 'field_pb_fcc_badge',
+												'label'   => 'Badge Text',
+												'name'    => 'badge',
+												'type'    => 'text',
+												'wrapper' => array( 'width' => '50' ),
+											),
+											array(
+												'key'     => 'field_pb_fcc_title',
+												'label'   => 'Title',
+												'name'    => 'title',
+												'type'    => 'text',
+												'wrapper' => array( 'width' => '50' ),
+											),
+											array(
+												'key'  => 'field_pb_fcc_description',
+												'label' => 'Description',
+												'name' => 'description',
+												'type' => 'textarea',
+												'rows' => 2,
+											),
+										),
+									),
+								),
+							),
+
+							// ── Gallery ──
+							'gallery' => array(
+								'key'        => 'layout_gallery',
+								'name'       => 'gallery',
+								'label'      => 'Gallery',
+								'display'    => 'block',
+								'sub_fields' => array(
+									array(
+										'key'     => 'field_pb_gal_heading',
+										'label'   => 'Heading',
+										'name'    => 'heading',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'     => 'field_pb_gal_subtext',
+										'label'   => 'Subtext',
+										'name'    => 'subtext',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'          => 'field_pb_gal_images',
+										'label'        => 'Images',
+										'name'         => 'images',
+										'type'         => 'repeater',
+										'layout'       => 'table',
+										'min'          => 1,
+										'max'          => 12,
+										'button_label' => 'Add Image',
+										'sub_fields'   => array(
+											array(
+												'key'           => 'field_pb_gali_image',
+												'label'         => 'Image',
+												'name'          => 'image',
+												'type'          => 'image',
+												'return_format' => 'array',
+												'preview_size'  => 'medium',
+											),
+										),
+									),
+								),
+							),
+
+							// ── Testimonials ──
+							'testimonials' => array(
+								'key'        => 'layout_testimonials',
+								'name'       => 'testimonials',
+								'label'      => 'Testimonials',
+								'display'    => 'block',
+								'sub_fields' => array(
+									array(
+										'key'           => 'field_pb_test_heading',
+										'label'         => 'Heading',
+										'name'          => 'heading',
+										'type'          => 'text',
+										'default_value' => 'Testimonials',
+										'wrapper'       => array( 'width' => '50' ),
+									),
+									array(
+										'key'     => 'field_pb_test_subtext',
+										'label'   => 'Subtext',
+										'name'    => 'subtext',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'          => 'field_pb_test_items',
+										'label'        => 'Testimonials',
+										'name'         => 'items',
+										'type'         => 'repeater',
+										'layout'       => 'block',
+										'min'          => 1,
+										'max'          => 6,
+										'button_label' => 'Add Testimonial',
+										'sub_fields'   => array(
+											array(
+												'key'           => 'field_pb_testi_photo',
+												'label'         => 'Photo',
+												'name'          => 'photo',
+												'type'          => 'image',
+												'return_format' => 'array',
+												'preview_size'  => 'medium',
+												'instructions'  => 'The polaroid photo above the quote.',
+											),
+											array(
+												'key'  => 'field_pb_testi_quote',
+												'label' => 'Quote',
+												'name' => 'quote',
+												'type' => 'textarea',
+												'rows' => 3,
+											),
+											array(
+												'key'     => 'field_pb_testi_name',
+												'label'   => 'Name',
+												'name'    => 'name',
+												'type'    => 'text',
+												'wrapper' => array( 'width' => '50' ),
+											),
+											array(
+												'key'           => 'field_pb_testi_avatar',
+												'label'         => 'Avatar',
+												'name'          => 'avatar',
+												'type'          => 'image',
+												'return_format' => 'array',
+												'preview_size'  => 'thumbnail',
+												'wrapper'       => array( 'width' => '50' ),
+											),
+										),
+									),
+								),
+							),
+
+							// ── Pricing ──
+							'pricing' => array(
+								'key'        => 'layout_pricing',
+								'name'       => 'pricing',
+								'label'      => 'Pricing',
+								'display'    => 'block',
+								'sub_fields' => array(
+									array(
+										'key'     => 'field_pb_pr_heading',
+										'label'   => 'Heading',
+										'name'    => 'heading',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'     => 'field_pb_pr_subtext',
+										'label'   => 'Subtext',
+										'name'    => 'subtext',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'          => 'field_pb_pr_plans',
+										'label'        => 'Plans',
+										'name'         => 'plans',
+										'type'         => 'repeater',
+										'layout'       => 'block',
+										'min'          => 1,
+										'max'          => 3,
+										'button_label' => 'Add Plan',
+										'sub_fields'   => array(
+											array(
+												'key'     => 'field_pb_prp_title',
+												'label'   => 'Title',
+												'name'    => 'title',
+												'type'    => 'text',
+												'wrapper' => array( 'width' => '50' ),
+											),
+											array(
+												'key'           => 'field_pb_prp_color',
+												'label'         => 'Color',
+												'name'          => 'color',
+												'type'          => 'select',
+												'choices'       => array(
+													'teal' => 'Teal',
+													'pink' => 'Pink',
+													'gold' => 'Gold',
+												),
+												'default_value' => 'teal',
+												'wrapper'       => array( 'width' => '25' ),
+											),
+											array(
+												'key'     => 'field_pb_prp_popular',
+												'label'   => 'Popular?',
+												'name'    => 'popular',
+												'type'    => 'true_false',
+												'ui'      => 1,
+												'wrapper' => array( 'width' => '25' ),
+											),
+											array(
+												'key'     => 'field_pb_prp_price',
+												'label'   => 'Price',
+												'name'    => 'price',
+												'type'    => 'text',
+												'wrapper' => array( 'width' => '25' ),
+											),
+											array(
+												'key'           => 'field_pb_prp_price_label',
+												'label'         => 'Price Label',
+												'name'          => 'price_label',
+												'type'          => 'text',
+												'default_value' => 'Starting Price',
+												'wrapper'       => array( 'width' => '25' ),
+											),
+											array(
+												'key'          => 'field_pb_prp_features',
+												'label'        => 'Features',
+												'name'         => 'features',
+												'type'         => 'textarea',
+												'rows'         => 5,
+												'instructions' => 'One feature per line.',
+											),
+											array(
+												'key'           => 'field_pb_prp_button_text',
+												'label'         => 'Button Text',
+												'name'          => 'button_text',
+												'type'          => 'text',
+												'default_value' => 'Read More',
+												'wrapper'       => array( 'width' => '50' ),
+											),
+											array(
+												'key'     => 'field_pb_prp_button_url',
+												'label'   => 'Button URL',
+												'name'    => 'button_url',
+												'type'    => 'url',
+												'wrapper' => array( 'width' => '50' ),
+											),
+										),
+									),
+								),
+							),
+
+							// ── FAQ / Accordion ──
+							'faq' => array(
+								'key'        => 'layout_faq',
+								'name'       => 'faq',
+								'label'      => 'FAQ / Accordion',
+								'display'    => 'block',
+								'sub_fields' => array(
+									array(
+										'key'     => 'field_pb_faq_heading',
+										'label'   => 'Heading',
+										'name'    => 'heading',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'     => 'field_pb_faq_subtext',
+										'label'   => 'Subtext',
+										'name'    => 'subtext',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'           => 'field_pb_faq_bg_color',
+										'label'         => 'Background Color',
+										'name'          => 'background_color',
+										'type'          => 'select',
+										'choices'       => array(
+											'cream' => 'Cream',
+											'white' => 'White',
+											'light' => 'Light Gray',
+											'teal'  => 'Teal',
+											'pink'  => 'Pink',
+											'dark'  => 'Dark',
+										),
+										'default_value' => 'cream',
+										'wrapper'       => array( 'width' => '30' ),
+									),
+									array(
+										'key'          => 'field_pb_faq_items',
+										'label'        => 'Questions',
+										'name'         => 'items',
+										'type'         => 'repeater',
+										'layout'       => 'block',
+										'min'          => 1,
+										'max'          => 20,
+										'button_label' => 'Add Question',
+										'sub_fields'   => array(
+											array(
+												'key'   => 'field_pb_faqi_question',
+												'label' => 'Question',
+												'name'  => 'question',
+												'type'  => 'text',
+											),
+											array(
+												'key'          => 'field_pb_faqi_answer',
+												'label'        => 'Answer',
+												'name'         => 'answer',
+												'type'         => 'wysiwyg',
+												'toolbar'      => 'basic',
+												'media_upload' => 0,
+												'rows'         => 3,
+											),
+										),
+									),
+								),
+							),
+
+							// ── Video Embed ──
+							'video_embed' => array(
+								'key'        => 'layout_video_embed',
+								'name'       => 'video_embed',
+								'label'      => 'Video Embed',
+								'display'    => 'block',
+								'sub_fields' => array(
+									array(
+										'key'     => 'field_pb_vid_heading',
+										'label'   => 'Heading',
+										'name'    => 'heading',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'     => 'field_pb_vid_description',
+										'label'   => 'Description',
+										'name'    => 'description',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'          => 'field_pb_vid_url',
+										'label'        => 'Video URL',
+										'name'         => 'video_url',
+										'type'         => 'url',
+										'instructions' => 'Paste a YouTube or Vimeo URL.',
+									),
+									array(
+										'key'           => 'field_pb_vid_bg_color',
+										'label'         => 'Background Color',
+										'name'          => 'background_color',
+										'type'          => 'select',
+										'choices'       => array(
+											'cream' => 'Cream',
+											'white' => 'White',
+											'light' => 'Light Gray',
+											'teal'  => 'Teal',
+											'pink'  => 'Pink',
+											'dark'  => 'Dark',
+										),
+										'default_value' => 'cream',
+										'wrapper'       => array( 'width' => '30' ),
+									),
+								),
+							),
+
+							// ── CTA Banner ──
+							'cta_banner' => array(
+								'key'        => 'layout_cta_banner',
+								'name'       => 'cta_banner',
+								'label'      => 'CTA Banner',
+								'display'    => 'block',
+								'sub_fields' => array(
+									array(
+										'key'     => 'field_pb_ctab_heading',
+										'label'   => 'Heading',
+										'name'    => 'heading',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'     => 'field_pb_ctab_subtext',
+										'label'   => 'Subtext',
+										'name'    => 'subtext',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'     => 'field_pb_ctab_button_text',
+										'label'   => 'Button Text',
+										'name'    => 'button_text',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '33' ),
+									),
+									array(
+										'key'     => 'field_pb_ctab_button_url',
+										'label'   => 'Button URL',
+										'name'    => 'button_url',
+										'type'    => 'url',
+										'wrapper' => array( 'width' => '33' ),
+									),
+									array(
+										'key'           => 'field_pb_ctab_bg_color',
+										'label'         => 'Background Color',
+										'name'          => 'background_color',
+										'type'          => 'select',
+										'choices'       => array(
+											'pink' => 'Pink',
+											'teal' => 'Teal',
+											'gold' => 'Gold',
+											'dark' => 'Dark',
+										),
+										'default_value' => 'pink',
+										'wrapper'       => array( 'width' => '33' ),
+									),
+								),
+							),
+
+							// ── Team / Staff ──
+							'team' => array(
+								'key'        => 'layout_team',
+								'name'       => 'team',
+								'label'      => 'Team / Staff',
+								'display'    => 'block',
+								'sub_fields' => array(
+									array(
+										'key'     => 'field_pb_team_heading',
+										'label'   => 'Heading',
+										'name'    => 'heading',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'     => 'field_pb_team_subtext',
+										'label'   => 'Subtext',
+										'name'    => 'subtext',
+										'type'    => 'text',
+										'wrapper' => array( 'width' => '50' ),
+									),
+									array(
+										'key'           => 'field_pb_team_bg_color',
+										'label'         => 'Background Color',
+										'name'          => 'background_color',
+										'type'          => 'select',
+										'choices'       => array(
+											'cream' => 'Cream',
+											'white' => 'White',
+											'light' => 'Light Gray',
+											'teal'  => 'Teal',
+											'pink'  => 'Pink',
+											'dark'  => 'Dark',
+										),
+										'default_value' => 'cream',
+										'wrapper'       => array( 'width' => '30' ),
+									),
+									array(
+										'key'          => 'field_pb_team_members',
+										'label'        => 'Members',
+										'name'         => 'members',
+										'type'         => 'repeater',
+										'layout'       => 'block',
+										'min'          => 1,
+										'max'          => 6,
+										'button_label' => 'Add Member',
+										'sub_fields'   => array(
+											array(
+												'key'           => 'field_pb_teamm_photo',
+												'label'         => 'Photo',
+												'name'          => 'photo',
+												'type'          => 'image',
+												'return_format' => 'array',
+												'preview_size'  => 'medium',
+											),
+											array(
+												'key'     => 'field_pb_teamm_name',
+												'label'   => 'Name',
+												'name'    => 'name',
+												'type'    => 'text',
+												'wrapper' => array( 'width' => '50' ),
+											),
+											array(
+												'key'     => 'field_pb_teamm_role',
+												'label'   => 'Role',
+												'name'    => 'role',
+												'type'    => 'text',
+												'wrapper' => array( 'width' => '50' ),
+											),
+											array(
+												'key'  => 'field_pb_teamm_bio',
+												'label' => 'Bio',
+												'name' => 'bio',
+												'type' => 'textarea',
+												'rows' => 3,
+											),
+										),
+									),
+								),
+							),
+
+							// ── Logo Carousel ──
+							'logo_carousel' => array(
+								'key'        => 'layout_logo_carousel',
+								'name'       => 'logo_carousel',
+								'label'      => 'Logo Carousel',
+								'display'    => 'block',
+								'sub_fields' => array(
+									array(
+										'key'           => 'field_pb_lc_heading',
+										'label'         => 'Heading',
+										'name'          => 'heading',
+										'type'          => 'text',
+										'default_value' => 'As Seen In',
+									),
+									array(
+										'key'          => 'field_pb_lc_logos',
+										'label'        => 'Logos',
+										'name'         => 'logos',
+										'type'         => 'repeater',
+										'layout'       => 'table',
+										'min'          => 1,
+										'max'          => 8,
+										'button_label' => 'Add Logo',
+										'sub_fields'   => array(
+											array(
+												'key'           => 'field_pb_lcl_logo',
+												'label'         => 'Logo',
+												'name'          => 'logo',
+												'type'          => 'image',
+												'return_format' => 'array',
+												'preview_size'  => 'thumbnail',
+											),
+											array(
+												'key'   => 'field_pb_lcl_name',
+												'label' => 'Name',
+												'name'  => 'name',
+												'type'  => 'text',
+											),
+										),
+									),
+								),
+							),
+						),
+					),
+				),
 				'location' => array(
 					array(
 						array(
-							'param'    => 'page',
+							'param'    => 'post_type',
 							'operator' => '==',
+							'value'    => 'page',
+						),
+						array(
+							'param'    => 'page_type',
+							'operator' => '!=',
+							'value'    => 'front_page',
+						),
+						array(
+							'param'    => 'page',
+							'operator' => '!=',
+							'value'    => $blog_id,
+						),
+						array(
+							'param'    => 'page',
+							'operator' => '!=',
+							'value'    => $about_id,
+						),
+						array(
+							'param'    => 'page',
+							'operator' => '!=',
+							'value'    => $kb_id,
+						),
+						array(
+							'param'    => 'page',
+							'operator' => '!=',
+							'value'    => $al_id,
+						),
+						array(
+							'param'    => 'page',
+							'operator' => '!=',
 							'value'    => $contact_id,
 						),
 					),
 				),
-				'menu_order' => 23,
+				'menu_order' => 30,
 			)
 		);
 	}

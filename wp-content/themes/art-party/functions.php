@@ -256,25 +256,15 @@ add_filter(
 );
 
 /**
- * Disable Gutenberg for pages that use SCF fields.
+ * Disable Gutenberg for all pages.
+ *
+ * All pages use either dedicated SCF field groups (front page, about,
+ * kids-birthdays, art-lessons, contact) or the Flexible Content page builder.
  */
 add_filter(
 	'use_block_editor_for_post',
 	function ( $use_block_editor, $post ) {
-		if ( 'page' !== $post->post_type ) {
-			return $use_block_editor;
-		}
-		// Disable for front page.
-		if ( (int) get_option( 'page_on_front' ) === $post->ID ) {
-			return false;
-		}
-		// Disable for blog listing page (content is ignored, home.php controls output).
-		if ( (int) get_option( 'page_for_posts' ) === $post->ID ) {
-			return false;
-		}
-		// Disable for interior pages with SCF-driven templates.
-		$scf_slugs = array( 'about', 'kids-birthdays', 'kids-birthday-art-parties', 'art-lessons', 'kids-art-lessons', 'contact' );
-		if ( in_array( $post->post_name, $scf_slugs, true ) ) {
+		if ( 'page' === $post->post_type ) {
 			return false;
 		}
 		return $use_block_editor;
@@ -284,7 +274,7 @@ add_filter(
 );
 
 /**
- * Hide the classic editor on SCF-driven pages - clients only see SCF fields.
+ * Hide the classic editor on all pages - clients only see SCF fields.
  */
 add_action(
 	'admin_head',
@@ -293,9 +283,6 @@ add_action(
 		if ( ! $post || 'page' !== $post->post_type ) {
 			return;
 		}
-		$scf_slugs = array( 'about', 'kids-birthdays', 'kids-birthday-art-parties', 'art-lessons', 'kids-art-lessons', 'contact' );
-		if ( (int) get_option( 'page_on_front' ) === $post->ID || in_array( $post->post_name, $scf_slugs, true ) ) {
-			echo '<style>#postdivrich { display: none; }</style>';
-		}
+		echo '<style>#postdivrich { display: none; }</style>';
 	}
 );
