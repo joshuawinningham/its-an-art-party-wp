@@ -43,7 +43,7 @@ $cta_heading     = $cta_heading ?: 'Ready to Book Your Party?';
 $cta_phone_label = $cta_phone_label ?: 'Call or Text:';
 $cta_phone       = $cta_phone ?: '980-253-4829';
 $cta_btn         = $cta_btn ?: 'Book Party Online';
-$cta_url         = $cta_url ?: '#contact';
+$cta_url         = $cta_url ?: ( is_front_page() ? '#contact' : home_url( '/contact/' ) );
 $cta_bg          = $cta_bg ?: $img_dir . '/book-cta-bg.jpg';
 ?>
 

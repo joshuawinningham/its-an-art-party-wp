@@ -60,7 +60,7 @@ $rotations = array( '2deg', '-1deg', '-1.5deg' );
 				$rotation   = $rotations[ $i % 3 ];
 				$features   = array_filter( array_map( 'trim', explode( "\n", $plan['features'] ?? '' ) ) );
 				$btn_text   = $plan['button_text'] ?? 'Read More';
-				$btn_url    = $plan['button_url'] ?? '#book';
+				$btn_url    = $plan['button_url'] ?? home_url( '/contact/' );
 				$delay      = 0 === ( $i % 3 ) ? 'delay-200' : ( 2 === ( $i % 3 ) ? 'delay-400' : '' );
 				?>
 				<div class="relative animate-on-scroll <?php echo esc_attr( $delay ); ?> <?php echo $is_popular ? 'md:-translate-y-4' : ''; ?>">
