@@ -22,7 +22,7 @@
 					<div>
 						<h3 class="font-display text-gold text-2xl mb-4 uppercase tracking-wide">Contact Me</h3>
 						<p class="text-white/70 text-sm leading-relaxed mb-5">Thanks for visiting today. I can't wait to hear from you! To connect with me, click the option below to request more information and to schedule a party or art lesson.</p>
-						<a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>" class="btn-chunky bg-pink text-white text-xs inline-block hover:bg-pink-dark py-2 px-6">Get In Touch</a>
+						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="btn-chunky bg-pink text-white text-xs inline-block hover:bg-pink-dark py-2 px-6">Get In Touch</a>
 					</div>
 
 					<!-- Find Me -->

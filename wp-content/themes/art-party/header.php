@@ -30,7 +30,7 @@
 	if ( function_exists( 'get_field' ) ) {
 		$sale_banner_text = get_field( 'sale_banner_text', get_option( 'page_on_front' ) );
 	}
-	$sale_banner_text = $sale_banner_text ?: sprintf( "It's an Art Party is for Sale! Please <a href=\"%s\" class=\"underline hover:no-underline hover:text-gold transition-colors duration-300\">contact me here</a> if interested.", esc_url( home_url( '/#contact' ) ) );
+	$sale_banner_text = $sale_banner_text ?: sprintf( "It's an Art Party is for Sale! Please <a href=\"%s\" class=\"underline hover:no-underline hover:text-gold transition-colors duration-300\">contact me here</a> if interested.", esc_url( home_url( '/contact/' ) ) );
 	?>
 	<?php if ( $sale_banner_text ) : ?>
 	<!-- Sale Banner -->
