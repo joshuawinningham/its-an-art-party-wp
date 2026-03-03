@@ -25,6 +25,20 @@
     @apply list-none m-0 p-0;
   }
 
+  /* Style links inside user-editable content areas */
+  #about .space-y-5 a {
+    @apply text-teal font-bold;
+    background-image: linear-gradient(120deg, #f7b731 0%, #f7b731 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 6px;
+    background-position: 0 88%;
+    transition: background-size 0.25s ease-in;
+  }
+
+  #about .space-y-5 a:hover {
+    background-size: 100% 100%;
+  }
+
   .entry-content ul {
     @apply list-disc ml-6 mb-6;
   }
