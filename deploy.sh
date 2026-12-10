@@ -8,28 +8,33 @@
 #   ./deploy.sh --images     # Images only
 #   ./deploy.sh --code --db  # Code + database (skip images)
 #
-# SETUP: Update the configuration variables below after creating a new client project.
+# SETUP: Put the server details in .deploy.env (see .deploy.env.example).
 
 set -euo pipefail
 
-# ── Configuration (update these for each project) ─────────────
-REMOTE_HOST="144.202.75.251"
-REMOTE_USER="itsanartparty"
-SSH_KEY="$HOME/.ssh/id_rsa_cloudways"
+# ── Configuration ──────────────────────────────────────────────
+# The server address and SSH user are kept out of git. Copy
+# .deploy.env.example to .deploy.env and fill them in (Cloudways →
+# Access Details), or export REMOTE_HOST and REMOTE_USER.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -f "$SCRIPT_DIR/.deploy.env" ]]; then
+    # shellcheck disable=SC1091
+    source "$SCRIPT_DIR/.deploy.env"
+fi
+REMOTE_HOST="${REMOTE_HOST:-}"
+REMOTE_USER="${REMOTE_USER:-}"
+SSH_KEY="${SSH_KEY:-$HOME/.ssh/id_rsa_cloudways}"
 APP_PATH="public_html"
 LOCAL_URL="https://its-an-art-party.ddev.site"
 PROD_URL="https://wordpress-961579-6230581.cloudwaysapps.com"
 
 # ── Validate configuration ────────────────────────────────────
-if [[ "$REMOTE_HOST" == "YOUR_SERVER_IP" ]]; then
-    echo "Error: deploy.sh has not been configured yet."
+if [[ -z "$REMOTE_HOST" || -z "$REMOTE_USER" ]]; then
+    echo "Error: the server details are not set."
     echo ""
-    echo "Open deploy.sh and update the configuration variables:"
-    echo "  REMOTE_HOST  - Cloudways server IP (e.g., 144.202.75.251)"
-    echo "  REMOTE_USER  - SSH username (e.g., admin)"
-    echo "  APP_PATH     - Application path on server"
-    echo "  LOCAL_URL    - Local DDEV URL"
-    echo "  PROD_URL     - Production URL"
+    echo "Copy .deploy.env.example to .deploy.env and fill in:"
+    echo "  REMOTE_HOST  - Cloudways server IP"
+    echo "  REMOTE_USER  - SSH username"
     echo ""
     echo "Find these in Cloudways → Access Details."
     exit 1

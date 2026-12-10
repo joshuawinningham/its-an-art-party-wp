@@ -7,14 +7,22 @@
 #   ./setup.sh --no-img     # Skip image pull (saves time if you just need code)
 #   ./setup.sh --no-db --no-img  # Code only (fastest)
 #
-# SETUP: Update the configuration variables below after creating a new client project.
+# SETUP: Put the server details in .deploy.env (see .deploy.env.example).
 
 set -euo pipefail
 
-# ── Configuration (update these for each project) ─────────────
-REMOTE_HOST="144.202.75.251"
-REMOTE_USER="itsanartparty"
-SSH_KEY="$HOME/.ssh/id_rsa_cloudways"
+# ── Configuration ──────────────────────────────────────────────
+# The server address and SSH user are kept out of git. Copy
+# .deploy.env.example to .deploy.env and fill them in (Cloudways →
+# Access Details), or export REMOTE_HOST and REMOTE_USER.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -f "$SCRIPT_DIR/.deploy.env" ]]; then
+    # shellcheck disable=SC1091
+    source "$SCRIPT_DIR/.deploy.env"
+fi
+REMOTE_HOST="${REMOTE_HOST:-}"
+REMOTE_USER="${REMOTE_USER:-}"
+SSH_KEY="${SSH_KEY:-$HOME/.ssh/id_rsa_cloudways}"
 APP_PATH="public_html"
 LOCAL_URL="https://its-an-art-party.ddev.site"
 PROD_URL="https://wordpress-961579-6230581.cloudwaysapps.com"
@@ -64,6 +72,11 @@ while [[ $# -gt 0 ]]; do
         *) error "Unknown flag: $1. Use --help for usage." ;;
     esac
 done
+
+# ── Check server details (needed only to pull from production) ──
+if { $PULL_DB || $PULL_IMAGES; } && [[ -z "$REMOTE_HOST" || -z "$REMOTE_USER" ]]; then
+    error "Server details are not set. Copy .deploy.env.example to .deploy.env and fill it in, or run with --no-db --no-img."
+fi
 
 # ── Show plan ──────────────────────────────────────────────────
 echo -e "${BOLD}Local Development Setup${NC}"

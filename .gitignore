@@ -83,3 +83,6 @@ palette_points.txt
 simplify.js
 new-client.sh
 NEW-CLIENT.md
+
+# Server details for setup.sh and deploy.sh (see .deploy.env.example)
+.deploy.env

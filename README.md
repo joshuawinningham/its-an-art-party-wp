@@ -25,6 +25,8 @@ The project runs locally with [DDEV](https://ddev.com/) (nginx, PHP 8.3, MariaDB
 ./setup.sh --no-img       # skip pulling images
 ```
 
+The server address and SSH user are kept out of the repo. Copy `.deploy.env.example` to `.deploy.env` and fill them in; `setup.sh` needs them only to pull from production, and `deploy.sh` always needs them.
+
 `setup.sh` starts DDEV, downloads WordPress, installs Secure Custom Fields, optionally pulls the production database and uploads, activates the theme and builds the CSS.
 
 Inside the theme folder:
